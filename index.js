@@ -18,16 +18,6 @@ const { initializeSettings } = require("./utils/settingsManager");
 const { initializeUserSettings } = require("./utils/userSettingsManager");
 const { sendError } = require("./utils/logger");
 
-// Simple web server to deploy the bot
-const express = require("express");
-const app = express();
-
-app.get("/", (req, res) => res.send("Bot is alive!"));
-
-app.listen(process.env.PORT || 3000, () =>
-  console.log("Web server running..."),
-);
-
 // Global Error Handling to prevent crashes
 process.on("unhandledRejection", async (reason, promise) => {
   console.error(
@@ -208,9 +198,12 @@ For bugs or suggestions, join the support server (link in bio).
 
       const updateStatus = () => {
         const serverCount = readyClient.guilds.cache.size;
-        readyClient.user.setActivity(`Marin bot in ${serverCount} servers`, {
-          type: ActivityType.Watching,
-        });
+        readyClient.user.setActivity(
+          `Marin and You in ${serverCount} servers`,
+          {
+            type: ActivityType.Watching,
+          },
+        );
       };
 
       updateStatus(); // Set status immediately
